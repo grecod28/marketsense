@@ -9,7 +9,59 @@
 * 🟢 You can import this file directly.
 */
 
+export const MatchMethod = {
+  gtin: 'gtin',
+  brand_model: 'brand_model',
+  manual: 'manual'
+} as const
+
+export type MatchMethod = (typeof MatchMethod)[keyof typeof MatchMethod]
 
 
-// This file is empty because there are no enums in the schema.
-export {}
+export const MatchStatus = {
+  pending: 'pending',
+  accepted: 'accepted',
+  rejected: 'rejected',
+  superseded: 'superseded'
+} as const
+
+export type MatchStatus = (typeof MatchStatus)[keyof typeof MatchStatus]
+
+
+export const SourceType = {
+  api: 'api',
+  scraper: 'scraper',
+  file: 'file',
+  manual: 'manual'
+} as const
+
+export type SourceType = (typeof SourceType)[keyof typeof SourceType]
+
+
+export const RunStatus = {
+  running: 'running',
+  completed: 'completed',
+  failed: 'failed'
+} as const
+
+export type RunStatus = (typeof RunStatus)[keyof typeof RunStatus]
+
+
+export const Availability = {
+  in_stock: 'in_stock',
+  out_of_stock: 'out_of_stock',
+  preorder: 'preorder',
+  unknown: 'unknown'
+} as const
+
+export type Availability = (typeof Availability)[keyof typeof Availability]
+
+
+export const ReportStatus = {
+  pending: 'pending',
+  running: 'running',
+  completed: 'completed',
+  failed: 'failed'
+} as const
+
+export type ReportStatus = (typeof ReportStatus)[keyof typeof ReportStatus]

@@ -17,4 +17,118 @@ import * as Prisma from './internal/prismaNamespaceBrowser.ts'
 export { Prisma }
 export * as $Enums from './enums.ts'
 export * from './enums.ts';
-
+/**
+ * Model Organization
+ * 
+ */
+export type Organization = Prisma.OrganizationModel
+/**
+ * Model User
+ * 
+ */
+export type User = Prisma.UserModel
+/**
+ * Model Role
+ * 
+ */
+export type Role = Prisma.RoleModel
+/**
+ * Model Membership
+ * 
+ */
+export type Membership = Prisma.MembershipModel
+/**
+ * Model Brand
+ * 
+ */
+export type Brand = Prisma.BrandModel
+/**
+ * Model Category
+ * 
+ */
+export type Category = Prisma.CategoryModel
+/**
+ * Model Product
+ * 
+ */
+export type Product = Prisma.ProductModel
+/**
+ * Model Retailer
+ * 
+ */
+export type Retailer = Prisma.RetailerModel
+/**
+ * Model RetailerProduct
+ * 
+ */
+export type RetailerProduct = Prisma.RetailerProductModel
+/**
+ * Model ProductMatch
+ * 
+ */
+export type ProductMatch = Prisma.ProductMatchModel
+/**
+ * Model Source
+ * 
+ */
+export type Source = Prisma.SourceModel
+/**
+ * Model Ingestion
+ * 
+ */
+export type Ingestion = Prisma.IngestionModel
+/**
+ * Model PriceObservation
+ * 
+ */
+export type PriceObservation = Prisma.PriceObservationModel
+/**
+ * Model Competitor
+ * 
+ */
+export type Competitor = Prisma.CompetitorModel
+/**
+ * Model CompetitorRetailer
+ * 
+ */
+export type CompetitorRetailer = Prisma.CompetitorRetailerModel
+/**
+ * Model OrganizationProduct
+ * 
+ */
+export type OrganizationProduct = Prisma.OrganizationProductModel
+/**
+ * Model OrganizationProductPrice
+ * 
+ */
+export type OrganizationProductPrice = Prisma.OrganizationProductPriceModel
+/**
+ * Model Alert
+ * 
+ */
+export type Alert = Prisma.AlertModel
+/**
+ * Model AlertEvent
+ * 
+ */
+export type AlertEvent = Prisma.AlertEventModel
+/**
+ * Model AlertEventRead
+ * 
+ */
+export type AlertEventRead = Prisma.AlertEventReadModel
+/**
+ * Model Report
+ * 
+ */
+export type Report = Prisma.ReportModel
+/**
+ * Model MlModel
+ * 
+ */
+export type MlModel = Prisma.MlModelModel
+/**
+ * Model ModelPrediction
+ * 
+ */
+export type ModelPrediction = Prisma.ModelPredictionModel
