@@ -101,6 +101,7 @@ and built:
 
 - `apps/web/Dockerfile` — Next.js standalone server on port `3000`
 - `apps/api/Dockerfile` — NestJS server on port `3001`
+- `infrastructure/postgres/Dockerfile` — PostgreSQL 18 for `packages/database`
 
 Run the whole platform from the repository root:
 
@@ -108,11 +109,12 @@ Run the whole platform from the repository root:
 docker compose up --build
 ```
 
-Build one image at a time (the context must be the repo root):
+Build one image at a time (the app contexts must be the repo root):
 
 ```sh
 docker build -f apps/api/Dockerfile -t marketsense/api .
 docker build -f apps/web/Dockerfile -t marketsense/web .
+docker build -f infrastructure/postgres/Dockerfile -t marketsense/postgres infrastructure/postgres
 ```
 
 To reuse the Turborepo remote cache during image builds, pass credentials as
@@ -123,6 +125,58 @@ docker build -f apps/web/Dockerfile . \
   --build-arg TURBO_TEAM=my-team \
   --build-arg TURBO_TOKEN=my-token
 ```
+
+### Database
+
+The `db` service builds `infrastructure/postgres/Dockerfile` (`postgres:18-alpine`)
+and takes its credentials from the root `.env`:
+
+```sh
+POSTGRES_USER=marketsense
+POSTGRES_DB=marketsense
+POSTGRES_PASSWORD=<openssl rand -hex 24>
+POSTGRES_PORT=5433
+DATABASE_URL="postgresql://marketsense:<password>@localhost:5433/marketsense?schema=public"
+```
+
+`.env` is gitignored; `.env.example` is the committed template. `docker compose`
+fails fast if `POSTGRES_USER`, `POSTGRES_PASSWORD` or `POSTGRES_DB` are missing,
+and builds a second `DATABASE_URL` for the `api` container pointing at the `db`
+service (`db:5432`) instead of `localhost`.
+
+Details that matter for Prisma:
+
+- The container publishes `${POSTGRES_PORT}` (`5433` by default, since `5432` is
+  often taken by a local cluster) on `127.0.0.1` only, so `prisma` commands run
+  from the host against `DATABASE_URL` and the cluster is not reachable from the
+  network. Both URLs use `?schema=public`, the schema Prisma writes to.
+- `packages/database/prisma.config.ts` reads the same root `.env` and passes
+  `DATABASE_URL` to the CLI; `packages/database/src/index.ts` uses it through
+  `@prisma/adapter-pg`. There is no connection string in `schema.prisma`, so the
+  environment variable is the only source of truth.
+- PostgreSQL 18 keeps the cluster in `/var/lib/postgresql/18/docker`, hence the
+  `pgdata` volume mounts `/var/lib/postgresql`. Keep it when upgrading majors so
+  `pg_upgrade` can reuse the files.
+- The init script creates `citext` and `pg_trgm` and pins the cluster to UTC. It
+  only runs on a fresh volume; `docker compose down -v` is what re-initialises.
+
+Start just the database and apply the schema:
+
+```sh
+docker compose up -d db
+pnpm --filter @repo/database exec prisma migrate dev --name init   # dev: creates a migration
+pnpm --filter @repo/database exec prisma migrate deploy            # deployed environments
+pnpm --filter @repo/database exec prisma studio                    # browse the data
+```
+
+Generate the client after changing `schema.prisma` (`pnpm --filter @repo/database
+run db:generate`); `src/index.ts` imports it from `src/generated/prisma`.
+
+Rotate credentials by editing `.env` and recreating the volume
+(`docker compose down -v && docker compose up -d db`), or by running
+`ALTER ROLE` against an existing cluster. Use a URL-safe password
+(`openssl rand -hex 24`), otherwise it must be percent-encoded inside
+`DATABASE_URL`.
 
 ### Develop
 

@@ -1,6 +1,29 @@
 name: marketsense
 
 services:
+  # PostgreSQL 18 for packages/database. Credentials come from the root .env and
+  # fail fast if any of them is missing.
+  db:
+    build:
+      context: ./infrastructure/postgres
+    image: marketsense/postgres:latest
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB in .env}
+      TZ: UTC
+    ports:
+      # Bound to localhost only: run `prisma migrate` from the host, do not
+      # expose the cluster to the network.
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    shm_size: 256mb
+    restart: unless-stopped
+    stop_grace_period: 30s
+    # Health probe (pg_isready) comes from infrastructure/postgres/Dockerfile,
+    # so `depends_on: condition: service_healthy` below waits for a ready cluster.
+
   api:
     build:
       context: .
@@ -12,8 +35,13 @@ services:
     environment:
       NODE_ENV: production
       PORT: "3001"
+      # Same credentials as the db service, addressed by service name.
+      DATABASE_URL: "postgresql://${POSTGRES_USER:?}:${POSTGRES_PASSWORD:?}@db:5432/${POSTGRES_DB:?}?schema=public"
     ports:
       - "3001:3001"
+    depends_on:
+      db:
+        condition: service_healthy
     restart: unless-stopped
     healthcheck:
       test:
@@ -46,3 +74,7 @@ services:
       api:
         condition: service_healthy
     restart: unless-stopped
+
+volumes:
+  # Named volume so the cluster survives `docker compose down`.
+  pgdata:
