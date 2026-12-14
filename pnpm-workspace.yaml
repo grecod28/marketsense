@@ -3,7 +3,7 @@ packages:
   - "packages/*"
 
 allowBuilds:
-  '@scarf/scarf': false
+  "@scarf/scarf": false
   argon2: true
 
 overrides:
