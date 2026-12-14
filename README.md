@@ -172,6 +172,37 @@ pnpm --filter @repo/database exec prisma studio                    # browse the 
 Generate the client after changing `schema.prisma` (`pnpm --filter @repo/database
 run db:generate`); `src/index.ts` imports it from `src/generated/prisma`.
 
+### How the API uses the database
+
+`@repo/database` is a regular Turborepo package: it compiles `src/` (Prisma
+client included) to `dist/` and exposes `createPrismaClient()`, which wires
+`@prisma/adapter-pg` and reads `DATABASE_URL`. Because `apps/api` imports it as
+a workspace dependency, Turbo builds it first and caches the result:
+
+```sh
+./node_modules/.bin/turbo run build --filter=api   # builds @repo/database, then api
+./node_modules/.bin/turbo run dev --filter=api     # same, then starts Nest in watch mode
+```
+
+`turbo.json` mirrors that with `build`/`check-types`/`dev` depending on
+`^build`, so no script has to build packages by hand. The API owns the client
+lifecycle: `apps/api/src/database/prisma.service.ts` calls `$connect()` in
+`onModuleInit` (the app fails to boot if PostgreSQL is unreachable) and
+`$disconnect()` on shutdown, which `main.ts` enables with
+`app.enableShutdownHooks()`.
+
+`GET /health` runs a real `SELECT 1` through that pool with a 2 s timeout using
+`@nestjs/terminus`:
+
+```sh
+curl -i localhost:3001/health
+# 200 {"status":"ok","info":{"database":{"status":"up",...}}}
+# 503 {"status":"error","error":{"database":{"status":"down","message":"..."}}}
+```
+
+The compose healthcheck polls `/health`, so `api` is only marked healthy once it
+can reach `db`.
+
 Rotate credentials by editing `.env` and recreating the volume
 (`docker compose down -v && docker compose up -d db`), or by running
 `ALTER ROLE` against an existing cluster. Use a URL-safe password

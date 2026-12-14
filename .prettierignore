@@ -5,3 +5,6 @@ build
 coverage
 node_modules
 pnpm-lock.yaml
+# `prisma generate` owns these files; formatting them makes every regeneration
+# produce a diff.
+packages/database/src/generated
