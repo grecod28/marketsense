@@ -51,7 +51,29 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-
+  Organization: 'Organization',
+  User: 'User',
+  Role: 'Role',
+  Membership: 'Membership',
+  Brand: 'Brand',
+  Category: 'Category',
+  Product: 'Product',
+  Retailer: 'Retailer',
+  RetailerProduct: 'RetailerProduct',
+  ProductMatch: 'ProductMatch',
+  Source: 'Source',
+  Ingestion: 'Ingestion',
+  PriceObservation: 'PriceObservation',
+  Competitor: 'Competitor',
+  CompetitorRetailer: 'CompetitorRetailer',
+  OrganizationProduct: 'OrganizationProduct',
+  OrganizationProductPrice: 'OrganizationProductPrice',
+  Alert: 'Alert',
+  AlertEvent: 'AlertEvent',
+  AlertEventRead: 'AlertEventRead',
+  Report: 'Report',
+  MlModel: 'MlModel',
+  ModelPrediction: 'ModelPrediction'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -68,4 +90,328 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 } as const)
 
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
+
+
+export const OrganizationScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  slug: 'slug',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OrganizationScalarFieldEnum = (typeof OrganizationScalarFieldEnum)[keyof typeof OrganizationScalarFieldEnum]
+
+
+export const UserScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  passwordHash: 'passwordHash',
+  name: 'name',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const RoleScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  permissions: 'permissions'
+} as const
+
+export type RoleScalarFieldEnum = (typeof RoleScalarFieldEnum)[keyof typeof RoleScalarFieldEnum]
+
+
+export const MembershipScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  userId: 'userId',
+  roleId: 'roleId',
+  createdAt: 'createdAt'
+} as const
+
+export type MembershipScalarFieldEnum = (typeof MembershipScalarFieldEnum)[keyof typeof MembershipScalarFieldEnum]
+
+
+export const BrandScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  normalizedName: 'normalizedName'
+} as const
+
+export type BrandScalarFieldEnum = (typeof BrandScalarFieldEnum)[keyof typeof BrandScalarFieldEnum]
+
+
+export const CategoryScalarFieldEnum = {
+  id: 'id',
+  parentId: 'parentId',
+  name: 'name',
+  slug: 'slug'
+} as const
+
+export type CategoryScalarFieldEnum = (typeof CategoryScalarFieldEnum)[keyof typeof CategoryScalarFieldEnum]
+
+
+export const ProductScalarFieldEnum = {
+  id: 'id',
+  brandId: 'brandId',
+  categoryId: 'categoryId',
+  gtin: 'gtin',
+  modelNumber: 'modelNumber',
+  name: 'name',
+  specifications: 'specifications',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeof ProductScalarFieldEnum]
+
+
+export const RetailerScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  domain: 'domain',
+  country: 'country',
+  currency: 'currency'
+} as const
+
+export type RetailerScalarFieldEnum = (typeof RetailerScalarFieldEnum)[keyof typeof RetailerScalarFieldEnum]
+
+
+export const RetailerProductScalarFieldEnum = {
+  id: 'id',
+  retailerId: 'retailerId',
+  externalProductId: 'externalProductId',
+  productUrl: 'productUrl',
+  rawTitle: 'rawTitle',
+  rawBrand: 'rawBrand',
+  rawGtin: 'rawGtin',
+  rawModel: 'rawModel',
+  rawAttributes: 'rawAttributes',
+  firstSeenAt: 'firstSeenAt',
+  lastSeenAt: 'lastSeenAt'
+} as const
+
+export type RetailerProductScalarFieldEnum = (typeof RetailerProductScalarFieldEnum)[keyof typeof RetailerProductScalarFieldEnum]
+
+
+export const ProductMatchScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  productId: 'productId',
+  retailerProductId: 'retailerProductId',
+  matchMethod: 'matchMethod',
+  confidenceScore: 'confidenceScore',
+  status: 'status',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type ProductMatchScalarFieldEnum = (typeof ProductMatchScalarFieldEnum)[keyof typeof ProductMatchScalarFieldEnum]
+
+
+export const SourceScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  name: 'name',
+  sourceType: 'sourceType',
+  createdAt: 'createdAt'
+} as const
+
+export type SourceScalarFieldEnum = (typeof SourceScalarFieldEnum)[keyof typeof SourceScalarFieldEnum]
+
+
+export const IngestionScalarFieldEnum = {
+  id: 'id',
+  sourceId: 'sourceId',
+  status: 'status',
+  startedAt: 'startedAt',
+  finishedAt: 'finishedAt',
+  error: 'error'
+} as const
+
+export type IngestionScalarFieldEnum = (typeof IngestionScalarFieldEnum)[keyof typeof IngestionScalarFieldEnum]
+
+
+export const PriceObservationScalarFieldEnum = {
+  id: 'id',
+  retailerProductId: 'retailerProductId',
+  sourceId: 'sourceId',
+  ingestionId: 'ingestionId',
+  observationVersion: 'observationVersion',
+  price: 'price',
+  currency: 'currency',
+  availability: 'availability',
+  dataOrigin: 'dataOrigin',
+  observedAt: 'observedAt'
+} as const
+
+export type PriceObservationScalarFieldEnum = (typeof PriceObservationScalarFieldEnum)[keyof typeof PriceObservationScalarFieldEnum]
+
+
+export const CompetitorScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  name: 'name',
+  website: 'website',
+  country: 'country',
+  createdAt: 'createdAt'
+} as const
+
+export type CompetitorScalarFieldEnum = (typeof CompetitorScalarFieldEnum)[keyof typeof CompetitorScalarFieldEnum]
+
+
+export const CompetitorRetailerScalarFieldEnum = {
+  competitorId: 'competitorId',
+  retailerId: 'retailerId'
+} as const
+
+export type CompetitorRetailerScalarFieldEnum = (typeof CompetitorRetailerScalarFieldEnum)[keyof typeof CompetitorRetailerScalarFieldEnum]
+
+
+export const OrganizationProductScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  productId: 'productId',
+  ownSku: 'ownSku',
+  createdAt: 'createdAt'
+} as const
+
+export type OrganizationProductScalarFieldEnum = (typeof OrganizationProductScalarFieldEnum)[keyof typeof OrganizationProductScalarFieldEnum]
+
+
+export const OrganizationProductPriceScalarFieldEnum = {
+  organizationProductId: 'organizationProductId',
+  validFrom: 'validFrom',
+  price: 'price',
+  currency: 'currency'
+} as const
+
+export type OrganizationProductPriceScalarFieldEnum = (typeof OrganizationProductPriceScalarFieldEnum)[keyof typeof OrganizationProductPriceScalarFieldEnum]
+
+
+export const AlertScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  productId: 'productId',
+  createdById: 'createdById',
+  alertType: 'alertType',
+  configuration: 'configuration',
+  enabled: 'enabled',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AlertScalarFieldEnum = (typeof AlertScalarFieldEnum)[keyof typeof AlertScalarFieldEnum]
+
+
+export const AlertEventScalarFieldEnum = {
+  id: 'id',
+  alertId: 'alertId',
+  eventType: 'eventType',
+  dedupKey: 'dedupKey',
+  payload: 'payload',
+  triggeredAt: 'triggeredAt'
+} as const
+
+export type AlertEventScalarFieldEnum = (typeof AlertEventScalarFieldEnum)[keyof typeof AlertEventScalarFieldEnum]
+
+
+export const AlertEventReadScalarFieldEnum = {
+  alertEventId: 'alertEventId',
+  userId: 'userId',
+  readAt: 'readAt'
+} as const
+
+export type AlertEventReadScalarFieldEnum = (typeof AlertEventReadScalarFieldEnum)[keyof typeof AlertEventReadScalarFieldEnum]
+
+
+export const ReportScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  createdById: 'createdById',
+  reportType: 'reportType',
+  parameters: 'parameters',
+  status: 'status',
+  storagePath: 'storagePath',
+  error: 'error',
+  createdAt: 'createdAt',
+  completedAt: 'completedAt'
+} as const
+
+export type ReportScalarFieldEnum = (typeof ReportScalarFieldEnum)[keyof typeof ReportScalarFieldEnum]
+
+
+export const MlModelScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  version: 'version',
+  modelType: 'modelType',
+  mlflowRunId: 'mlflowRunId',
+  status: 'status',
+  createdAt: 'createdAt'
+} as const
+
+export type MlModelScalarFieldEnum = (typeof MlModelScalarFieldEnum)[keyof typeof MlModelScalarFieldEnum]
+
+
+export const ModelPredictionScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  modelId: 'modelId',
+  productId: 'productId',
+  retailerId: 'retailerId',
+  predictionType: 'predictionType',
+  targetDate: 'targetDate',
+  predictedValue: 'predictedValue',
+  lowerBound: 'lowerBound',
+  upperBound: 'upperBound',
+  currency: 'currency',
+  generatedAt: 'generatedAt'
+} as const
+
+export type ModelPredictionScalarFieldEnum = (typeof ModelPredictionScalarFieldEnum)[keyof typeof ModelPredictionScalarFieldEnum]
+
+
+export const SortOrder = {
+  asc: 'asc',
+  desc: 'desc'
+} as const
+
+export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 

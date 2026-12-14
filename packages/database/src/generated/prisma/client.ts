@@ -31,8 +31,8 @@ export * from "./enums.ts"
  * const prisma = new PrismaClient({
  *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
  * })
- * // Fetch zero or more Users
- * const users = await prisma.user.findMany()
+ * // Fetch zero or more Organizations
+ * const organizations = await prisma.organization.findMany()
  * ```
  * 
  * Read more in our [docs](https://pris.ly/d/client).
@@ -41,4 +41,118 @@ export const PrismaClient = $Class.getPrismaClientClass()
 export type PrismaClient<LogOpts extends Prisma.LogLevel = never, OmitOpts extends Prisma.PrismaClientOptions["omit"] = Prisma.PrismaClientOptions["omit"], ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = $Class.PrismaClient<LogOpts, OmitOpts, ExtArgs>
 export { Prisma }
 
-
+/**
+ * Model Organization
+ * 
+ */
+export type Organization = Prisma.OrganizationModel
+/**
+ * Model User
+ * 
+ */
+export type User = Prisma.UserModel
+/**
+ * Model Role
+ * 
+ */
+export type Role = Prisma.RoleModel
+/**
+ * Model Membership
+ * 
+ */
+export type Membership = Prisma.MembershipModel
+/**
+ * Model Brand
+ * 
+ */
+export type Brand = Prisma.BrandModel
+/**
+ * Model Category
+ * 
+ */
+export type Category = Prisma.CategoryModel
+/**
+ * Model Product
+ * 
+ */
+export type Product = Prisma.ProductModel
+/**
+ * Model Retailer
+ * 
+ */
+export type Retailer = Prisma.RetailerModel
+/**
+ * Model RetailerProduct
+ * 
+ */
+export type RetailerProduct = Prisma.RetailerProductModel
+/**
+ * Model ProductMatch
+ * 
+ */
+export type ProductMatch = Prisma.ProductMatchModel
+/**
+ * Model Source
+ * 
+ */
+export type Source = Prisma.SourceModel
+/**
+ * Model Ingestion
+ * 
+ */
+export type Ingestion = Prisma.IngestionModel
+/**
+ * Model PriceObservation
+ * 
+ */
+export type PriceObservation = Prisma.PriceObservationModel
+/**
+ * Model Competitor
+ * 
+ */
+export type Competitor = Prisma.CompetitorModel
+/**
+ * Model CompetitorRetailer
+ * 
+ */
+export type CompetitorRetailer = Prisma.CompetitorRetailerModel
+/**
+ * Model OrganizationProduct
+ * 
+ */
+export type OrganizationProduct = Prisma.OrganizationProductModel
+/**
+ * Model OrganizationProductPrice
+ * 
+ */
+export type OrganizationProductPrice = Prisma.OrganizationProductPriceModel
+/**
+ * Model Alert
+ * 
+ */
+export type Alert = Prisma.AlertModel
+/**
+ * Model AlertEvent
+ * 
+ */
+export type AlertEvent = Prisma.AlertEventModel
+/**
+ * Model AlertEventRead
+ * 
+ */
+export type AlertEventRead = Prisma.AlertEventReadModel
+/**
+ * Model Report
+ * 
+ */
+export type Report = Prisma.ReportModel
+/**
+ * Model MlModel
+ * 
+ */
+export type MlModel = Prisma.MlModelModel
+/**
+ * Model ModelPrediction
+ * 
+ */
+export type ModelPrediction = Prisma.ModelPredictionModel

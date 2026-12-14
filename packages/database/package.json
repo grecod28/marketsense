@@ -19,7 +19,7 @@
     "db:push": "prisma db push",
     "db:migrate": "prisma migrate dev",
     "db:migrate:deploy": "prisma migrate deploy",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio --browser ${PRISMA_STUDIO_BROWSER:-none} --port ${PRISMA_STUDIO_PORT:-5555}"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",

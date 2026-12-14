@@ -163,14 +163,41 @@ Details that matter for Prisma:
 Start just the database and apply the schema:
 
 ```sh
-docker compose up -d db
-pnpm --filter @repo/database exec prisma migrate dev --name init   # dev: creates a migration
-pnpm --filter @repo/database exec prisma migrate deploy            # deployed environments
-pnpm --filter @repo/database exec prisma studio                    # browse the data
+pnpm db:up                                                        # docker compose up -d db
+pnpm db:migrate                                                   # prisma migrate dev (creates migrations)
+pnpm --filter @repo/database exec prisma migrate deploy           # deployed environments
 ```
 
-Generate the client after changing `schema.prisma` (`pnpm --filter @repo/database
-run db:generate`); `src/index.ts` imports it from `src/generated/prisma`.
+Other root shortcuts: `pnpm db:generate` regenerates the client after editing
+`prisma/schema.prisma` (`src/index.ts` imports it from `src/generated/prisma`)
+and `pnpm db:push` syncs the schema without creating a migration.
+
+### Prisma Studio
+
+Browse the database with one command from the repo root:
+
+```sh
+pnpm db:studio
+# Prisma Studio is running at: http://localhost:5555
+```
+
+`db:studio` brings the `db` container up first (`docker compose up -d db`, a
+no-op if it is already running), then runs `prisma studio` inside
+`packages/database`, which loads the root `.env` through `prisma.config.ts`, so
+it points at the same cluster the API uses (`localhost:5433`). Studio binds to
+`127.0.0.1` only and does not try to open a browser (`--browser none`): in WSL
+the URL is opened from Windows.
+
+Everything is overridable without editing files:
+
+```sh
+PRISMA_STUDIO_PORT=5556 pnpm db:studio        # another host port
+PRISMA_STUDIO_BROWSER=chrome pnpm --filter @repo/database run db:studio
+```
+
+Studio talks to Prisma through the generated client, so it shows the tables of
+the applied schema; if the database is empty, apply the schema first
+(`pnpm db:migrate`). It is a long-running server: `Ctrl+C` stops it.
 
 ### How the API uses the database
 
