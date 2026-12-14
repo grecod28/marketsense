@@ -13,9 +13,7 @@
     "check-types": {
       "dependsOn": ["^check-types"]
     },
-    "test": {
-      "outputs": ["coverage/**"]
-    },
+    "test": {},
     "dev": {
       "cache": false,
       "persistent": true
