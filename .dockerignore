@@ -1,0 +1,14 @@
+**/node_modules
+**/.next
+**/.turbo
+**/dist
+**/coverage
+**/README.md
+**/AGENTS.md
+.git
+.gitignore
+docker-compose.yml
+infrastructure
+.env
+.env.*
+!.env.example
