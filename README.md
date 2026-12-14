@@ -32,6 +32,30 @@ This Turborepo has some additional tools already setup for you:
 - [ESLint](https://eslint.org/) for code linting
 - [Prettier](https://prettier.io) for code formatting
 
+### Formatting
+
+Prettier owns code style across the monorepo:
+
+```sh
+pnpm format        # rewrite every file in place
+pnpm format:check  # fail without writing (useful before pushing)
+```
+
+`.prettierignore` keeps build output, dependencies and the lockfile out of the run.
+
+The `Format` GitHub Actions workflow (`.github/workflows/format.yml`) runs on
+every `push` and on `pull_request`:
+
+- On `push` (and on pull requests opened from this repository) it runs
+  `pnpm format` and commits the result back with
+  `chore: format code with Prettier [skip ci]`.
+- On pull requests from forks it cannot push, so it fails the job when files are
+  not formatted.
+
+Commits pushed by `github-actions[bot]` are skipped, so the workflow does not
+loop. If branch protection blocks direct pushes, run `pnpm format` locally
+before pushing instead.
+
 ### Build
 
 To build all apps and packages, run the following command:
