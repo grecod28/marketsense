@@ -68,6 +68,37 @@ pnpm exec turbo build --filter=docs
 pnpm exec turbo build --filter=docs
 ```
 
+### Docker
+
+Each app ships a self-contained Dockerfile that uses `turbo prune` and the
+Turborepo task graph, so only that workspace and its dependencies are installed
+and built:
+
+- `apps/web/Dockerfile` — Next.js standalone server on port `3000`
+- `apps/api/Dockerfile` — NestJS server on port `3001`
+
+Run the whole platform from the repository root:
+
+```sh
+docker compose up --build
+```
+
+Build one image at a time (the context must be the repo root):
+
+```sh
+docker build -f apps/api/Dockerfile -t marketsense/api .
+docker build -f apps/web/Dockerfile -t marketsense/web .
+```
+
+To reuse the Turborepo remote cache during image builds, pass credentials as
+build arguments:
+
+```sh
+docker build -f apps/web/Dockerfile . \
+  --build-arg TURBO_TEAM=my-team \
+  --build-arg TURBO_TOKEN=my-token
+```
+
 ### Develop
 
 To develop all apps and packages, run the following command:
