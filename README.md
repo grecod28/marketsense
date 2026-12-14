@@ -19,6 +19,7 @@ This Turborepo includes the following packages/apps:
 - `web`: a [Next.js](https://nextjs.org/) app
 - `api`: a [NestJS](https://nestjs.com/) app (listens on port 3001 by default)
 - `@repo/ui`: a stub React component library shared by the `web` application
+- `@repo/database`: Prisma client, schema and migrations (`prisma`, `@prisma/client` and `@prisma/adapter-pg` are kept on the same 7.x line)
 - `@repo/eslint-config`: `eslint` configurations (includes `@next/eslint-plugin-next` and `eslint-config-prettier`)
 - `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
 
