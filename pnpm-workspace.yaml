@@ -3,10 +3,7 @@ packages:
   - "packages/*"
 
 allowBuilds:
-<<<<<<< HEAD
-=======
   "@prisma/engines": true
->>>>>>> e60f2fb (feat: paquetes de base de datos con prisma añadidos)
   "@scarf/scarf": false
   argon2: true
   esbuild: true
