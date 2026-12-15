@@ -236,6 +236,83 @@ Rotate credentials by editing `.env` and recreating the volume
 (`openssl rand -hex 24`), otherwise it must be percent-encoded inside
 `DATABASE_URL`.
 
+### Authentication (sessions + JWT)
+
+`apps/api/src/auth` implements registration, login, access tokens (JWT) and
+opaque refresh tokens tied to rows in the `sessions` table:
+
+- Passwords are hashed with **Argon2id** (`argon2`); the hash never leaves the
+  database and is never selected in API responses.
+- **Access token**: short-lived JWT signed with `JWT_ACCESS_SECRET` (HS256 via
+  `@nestjs/jwt`), carrying `sub` (user id), `sid` (session id), `email` and a
+  unique `jti`. `passport-jwt` validates it, and `JwtStrategy` also checks that
+  the session row is still active, so logout / revoke invalidates outstanding
+  access tokens immediately instead of waiting for expiry.
+- **Refresh token**: opaque random string formatted `<sessionId>.<secret>`.
+  Only its SHA-256 hash is stored in `sessions.refresh_token_hash`. Each refresh
+  **rotates** the token; presenting an old or mismatched token for an active
+  session is treated as reuse and revokes the whole session.
+
+Environment variables (root `.env`, also forwarded to the `api` container by
+`docker-compose.yml`):
+
+```sh
+JWT_ACCESS_SECRET=<openssl rand -hex 32>   # required; app fails to boot without it
+JWT_ACCESS_TTL=900                          # access token lifetime in seconds (15 min)
+AUTH_REFRESH_TTL_DAYS=30                   # absolute lifetime of a session in days
+```
+
+Endpoints (JSON bodies are validated by a global `ValidationPipe`, unknown
+fields are rejected):
+
+| Method   | Path                 | Auth                      | Description                                                          |
+| -------- | -------------------- | ------------------------- | -------------------------------------------------------------------- |
+| `POST`   | `/auth/register`     | public (throttled 5/min)  | `{ email, password, name }` → `201` user + tokens, opens a session   |
+| `POST`   | `/auth/login`        | public (throttled 10/min) | `{ email, password }` → `200` user + tokens, opens a session         |
+| `POST`   | `/auth/refresh`      | public (throttled 30/min) | `{ refreshToken }` → `200` new token pair, rotates the refresh token |
+| `POST`   | `/auth/logout`       | Bearer                    | revokes the current session → `204`                                  |
+| `GET`    | `/auth/me`           | Bearer                    | current user plus `sessionId`                                        |
+| `GET`    | `/auth/sessions`     | Bearer                    | active sessions of the user, `current` flags the calling one         |
+| `DELETE` | `/auth/sessions/:id` | Bearer                    | revokes one session owned by the user → `204` (or `404`)             |
+| `DELETE` | `/auth/sessions`     | Bearer                    | revokes every active session of the user → `{ revoked }`             |
+
+Registration and login responses:
+
+```json
+{
+  "accessToken": "<jwt>",
+  "refreshToken": "<sessionId>.<secret>",
+  "tokenType": "Bearer",
+  "expiresIn": 900,
+  "user": {
+    "id": "...",
+    "email": "ana@example.com",
+    "name": "Ana",
+    "createdAt": "..."
+  }
+}
+```
+
+Typical flow:
+
+```sh
+curl -s -X POST localhost:3001/auth/register \
+  -H 'content-type: application/json' \
+  -d '{"email":"ana@example.com","password":"supersecret123","name":"Ana"}'
+
+curl -s localhost:3001/auth/me -H "authorization: Bearer $ACCESS_TOKEN"
+
+curl -s -X POST localhost:3001/auth/refresh \
+  -H 'content-type: application/json' \
+  -d "{\"refreshToken\":\"$REFRESH_TOKEN\"}"
+```
+
+Sessions store `userAgent`, `ipAddress`, `createdAt`, `lastUsedAt`, `expiresAt`
+and `revokedAt`; expired or revoked rows are excluded from `/auth/sessions` and
+rejected on refresh. Unit tests live beside the code
+(`src/auth/auth.service.spec.ts`, `session-token.spec.ts`,
+`strategies/jwt.strategy.spec.ts`).
+
 ### Develop
 
 To develop all apps and packages, run the following command:

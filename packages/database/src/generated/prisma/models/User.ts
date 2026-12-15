@@ -195,6 +195,7 @@ export type UserWhereInput = {
   alerts?: Prisma.AlertListRelationFilter
   reads?: Prisma.AlertEventReadListRelationFilter
   reports?: Prisma.ReportListRelationFilter
+  sessions?: Prisma.SessionListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -209,6 +210,7 @@ export type UserOrderByWithRelationInput = {
   alerts?: Prisma.AlertOrderByRelationAggregateInput
   reads?: Prisma.AlertEventReadOrderByRelationAggregateInput
   reports?: Prisma.ReportOrderByRelationAggregateInput
+  sessions?: Prisma.SessionOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -226,6 +228,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   alerts?: Prisma.AlertListRelationFilter
   reads?: Prisma.AlertEventReadListRelationFilter
   reports?: Prisma.ReportListRelationFilter
+  sessions?: Prisma.SessionListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -264,6 +267,7 @@ export type UserCreateInput = {
   alerts?: Prisma.AlertCreateNestedManyWithoutCreatedByInput
   reads?: Prisma.AlertEventReadCreateNestedManyWithoutUserInput
   reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -278,6 +282,7 @@ export type UserUncheckedCreateInput = {
   alerts?: Prisma.AlertUncheckedCreateNestedManyWithoutCreatedByInput
   reads?: Prisma.AlertEventReadUncheckedCreateNestedManyWithoutUserInput
   reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -292,6 +297,7 @@ export type UserUpdateInput = {
   alerts?: Prisma.AlertUpdateManyWithoutCreatedByNestedInput
   reads?: Prisma.AlertEventReadUpdateManyWithoutUserNestedInput
   reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -306,6 +312,7 @@ export type UserUncheckedUpdateInput = {
   alerts?: Prisma.AlertUncheckedUpdateManyWithoutCreatedByNestedInput
   reads?: Prisma.AlertEventReadUncheckedUpdateManyWithoutUserNestedInput
   reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -386,6 +393,20 @@ export type UserUpdateOneRequiredWithoutMembershipsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMembershipsInput, Prisma.UserUpdateWithoutMembershipsInput>, Prisma.UserUncheckedUpdateWithoutMembershipsInput>
 }
 
+export type UserCreateNestedOneWithoutSessionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSessionsInput, Prisma.UserUncheckedCreateWithoutSessionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSessionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutSessionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSessionsInput, Prisma.UserUncheckedCreateWithoutSessionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSessionsInput
+  upsert?: Prisma.UserUpsertWithoutSessionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSessionsInput, Prisma.UserUpdateWithoutSessionsInput>, Prisma.UserUncheckedUpdateWithoutSessionsInput>
+}
+
 export type UserCreateNestedOneWithoutReviewedMatchesInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutReviewedMatchesInput, Prisma.UserUncheckedCreateWithoutReviewedMatchesInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewedMatchesInput
@@ -455,6 +476,7 @@ export type UserCreateWithoutMembershipsInput = {
   alerts?: Prisma.AlertCreateNestedManyWithoutCreatedByInput
   reads?: Prisma.AlertEventReadCreateNestedManyWithoutUserInput
   reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMembershipsInput = {
@@ -468,6 +490,7 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   alerts?: Prisma.AlertUncheckedCreateNestedManyWithoutCreatedByInput
   reads?: Prisma.AlertEventReadUncheckedCreateNestedManyWithoutUserInput
   reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMembershipsInput = {
@@ -497,6 +520,7 @@ export type UserUpdateWithoutMembershipsInput = {
   alerts?: Prisma.AlertUpdateManyWithoutCreatedByNestedInput
   reads?: Prisma.AlertEventReadUpdateManyWithoutUserNestedInput
   reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMembershipsInput = {
@@ -506,6 +530,79 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reviewedMatches?: Prisma.ProductMatchUncheckedUpdateManyWithoutReviewedByNestedInput
+  alerts?: Prisma.AlertUncheckedUpdateManyWithoutCreatedByNestedInput
+  reads?: Prisma.AlertEventReadUncheckedUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutSessionsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  reviewedMatches?: Prisma.ProductMatchCreateNestedManyWithoutReviewedByInput
+  alerts?: Prisma.AlertCreateNestedManyWithoutCreatedByInput
+  reads?: Prisma.AlertEventReadCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutSessionsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  reviewedMatches?: Prisma.ProductMatchUncheckedCreateNestedManyWithoutReviewedByInput
+  alerts?: Prisma.AlertUncheckedCreateNestedManyWithoutCreatedByInput
+  reads?: Prisma.AlertEventReadUncheckedCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutSessionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSessionsInput, Prisma.UserUncheckedCreateWithoutSessionsInput>
+}
+
+export type UserUpsertWithoutSessionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSessionsInput, Prisma.UserUncheckedUpdateWithoutSessionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSessionsInput, Prisma.UserUncheckedCreateWithoutSessionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSessionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSessionsInput, Prisma.UserUncheckedUpdateWithoutSessionsInput>
+}
+
+export type UserUpdateWithoutSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  reviewedMatches?: Prisma.ProductMatchUpdateManyWithoutReviewedByNestedInput
+  alerts?: Prisma.AlertUpdateManyWithoutCreatedByNestedInput
+  reads?: Prisma.AlertEventReadUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   reviewedMatches?: Prisma.ProductMatchUncheckedUpdateManyWithoutReviewedByNestedInput
   alerts?: Prisma.AlertUncheckedUpdateManyWithoutCreatedByNestedInput
   reads?: Prisma.AlertEventReadUncheckedUpdateManyWithoutUserNestedInput
@@ -523,6 +620,7 @@ export type UserCreateWithoutReviewedMatchesInput = {
   alerts?: Prisma.AlertCreateNestedManyWithoutCreatedByInput
   reads?: Prisma.AlertEventReadCreateNestedManyWithoutUserInput
   reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewedMatchesInput = {
@@ -536,6 +634,7 @@ export type UserUncheckedCreateWithoutReviewedMatchesInput = {
   alerts?: Prisma.AlertUncheckedCreateNestedManyWithoutCreatedByInput
   reads?: Prisma.AlertEventReadUncheckedCreateNestedManyWithoutUserInput
   reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewedMatchesInput = {
@@ -565,6 +664,7 @@ export type UserUpdateWithoutReviewedMatchesInput = {
   alerts?: Prisma.AlertUpdateManyWithoutCreatedByNestedInput
   reads?: Prisma.AlertEventReadUpdateManyWithoutUserNestedInput
   reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedMatchesInput = {
@@ -578,6 +678,7 @@ export type UserUncheckedUpdateWithoutReviewedMatchesInput = {
   alerts?: Prisma.AlertUncheckedUpdateManyWithoutCreatedByNestedInput
   reads?: Prisma.AlertEventReadUncheckedUpdateManyWithoutUserNestedInput
   reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAlertsInput = {
@@ -591,6 +692,7 @@ export type UserCreateWithoutAlertsInput = {
   reviewedMatches?: Prisma.ProductMatchCreateNestedManyWithoutReviewedByInput
   reads?: Prisma.AlertEventReadCreateNestedManyWithoutUserInput
   reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAlertsInput = {
@@ -604,6 +706,7 @@ export type UserUncheckedCreateWithoutAlertsInput = {
   reviewedMatches?: Prisma.ProductMatchUncheckedCreateNestedManyWithoutReviewedByInput
   reads?: Prisma.AlertEventReadUncheckedCreateNestedManyWithoutUserInput
   reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAlertsInput = {
@@ -633,6 +736,7 @@ export type UserUpdateWithoutAlertsInput = {
   reviewedMatches?: Prisma.ProductMatchUpdateManyWithoutReviewedByNestedInput
   reads?: Prisma.AlertEventReadUpdateManyWithoutUserNestedInput
   reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAlertsInput = {
@@ -646,6 +750,7 @@ export type UserUncheckedUpdateWithoutAlertsInput = {
   reviewedMatches?: Prisma.ProductMatchUncheckedUpdateManyWithoutReviewedByNestedInput
   reads?: Prisma.AlertEventReadUncheckedUpdateManyWithoutUserNestedInput
   reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutReadsInput = {
@@ -659,6 +764,7 @@ export type UserCreateWithoutReadsInput = {
   reviewedMatches?: Prisma.ProductMatchCreateNestedManyWithoutReviewedByInput
   alerts?: Prisma.AlertCreateNestedManyWithoutCreatedByInput
   reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReadsInput = {
@@ -672,6 +778,7 @@ export type UserUncheckedCreateWithoutReadsInput = {
   reviewedMatches?: Prisma.ProductMatchUncheckedCreateNestedManyWithoutReviewedByInput
   alerts?: Prisma.AlertUncheckedCreateNestedManyWithoutCreatedByInput
   reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReadsInput = {
@@ -701,6 +808,7 @@ export type UserUpdateWithoutReadsInput = {
   reviewedMatches?: Prisma.ProductMatchUpdateManyWithoutReviewedByNestedInput
   alerts?: Prisma.AlertUpdateManyWithoutCreatedByNestedInput
   reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReadsInput = {
@@ -714,6 +822,7 @@ export type UserUncheckedUpdateWithoutReadsInput = {
   reviewedMatches?: Prisma.ProductMatchUncheckedUpdateManyWithoutReviewedByNestedInput
   alerts?: Prisma.AlertUncheckedUpdateManyWithoutCreatedByNestedInput
   reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutReportsInput = {
@@ -727,6 +836,7 @@ export type UserCreateWithoutReportsInput = {
   reviewedMatches?: Prisma.ProductMatchCreateNestedManyWithoutReviewedByInput
   alerts?: Prisma.AlertCreateNestedManyWithoutCreatedByInput
   reads?: Prisma.AlertEventReadCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReportsInput = {
@@ -740,6 +850,7 @@ export type UserUncheckedCreateWithoutReportsInput = {
   reviewedMatches?: Prisma.ProductMatchUncheckedCreateNestedManyWithoutReviewedByInput
   alerts?: Prisma.AlertUncheckedCreateNestedManyWithoutCreatedByInput
   reads?: Prisma.AlertEventReadUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReportsInput = {
@@ -769,6 +880,7 @@ export type UserUpdateWithoutReportsInput = {
   reviewedMatches?: Prisma.ProductMatchUpdateManyWithoutReviewedByNestedInput
   alerts?: Prisma.AlertUpdateManyWithoutCreatedByNestedInput
   reads?: Prisma.AlertEventReadUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReportsInput = {
@@ -782,6 +894,7 @@ export type UserUncheckedUpdateWithoutReportsInput = {
   reviewedMatches?: Prisma.ProductMatchUncheckedUpdateManyWithoutReviewedByNestedInput
   alerts?: Prisma.AlertUncheckedUpdateManyWithoutCreatedByNestedInput
   reads?: Prisma.AlertEventReadUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -795,6 +908,7 @@ export type UserCountOutputType = {
   alerts: number
   reads: number
   reports: number
+  sessions: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -803,6 +917,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   alerts?: boolean | UserCountOutputTypeCountAlertsArgs
   reads?: boolean | UserCountOutputTypeCountReadsArgs
   reports?: boolean | UserCountOutputTypeCountReportsArgs
+  sessions?: boolean | UserCountOutputTypeCountSessionsArgs
 }
 
 /**
@@ -850,6 +965,13 @@ export type UserCountOutputTypeCountReportsArgs<ExtArgs extends runtime.Types.Ex
   where?: Prisma.ReportWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SessionWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -863,6 +985,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   alerts?: boolean | Prisma.User$alertsArgs<ExtArgs>
   reads?: boolean | Prisma.User$readsArgs<ExtArgs>
   reports?: boolean | Prisma.User$reportsArgs<ExtArgs>
+  sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -900,6 +1023,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   alerts?: boolean | Prisma.User$alertsArgs<ExtArgs>
   reads?: boolean | Prisma.User$readsArgs<ExtArgs>
   reports?: boolean | Prisma.User$reportsArgs<ExtArgs>
+  sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -913,6 +1037,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     alerts: Prisma.$AlertPayload<ExtArgs>[]
     reads: Prisma.$AlertEventReadPayload<ExtArgs>[]
     reports: Prisma.$ReportPayload<ExtArgs>[]
+    sessions: Prisma.$SessionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1320,6 +1445,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   alerts<T extends Prisma.User$alertsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$alertsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reads<T extends Prisma.User$readsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$readsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AlertEventReadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reports<T extends Prisma.User$reportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sessions<T extends Prisma.User$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1865,6 +1991,30 @@ export type User$reportsArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   distinct?: Prisma.ReportScalarFieldEnum | Prisma.ReportScalarFieldEnum[]
+}
+
+/**
+ * User.sessions
+ */
+export type User$sessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Session
+   */
+  select?: Prisma.SessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Session
+   */
+  omit?: Prisma.SessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SessionInclude<ExtArgs> | null
+  where?: Prisma.SessionWhereInput
+  orderBy?: Prisma.SessionOrderByWithRelationInput | Prisma.SessionOrderByWithRelationInput[]
+  cursor?: Prisma.SessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SessionScalarFieldEnum | Prisma.SessionScalarFieldEnum[]
 }
 
 /**

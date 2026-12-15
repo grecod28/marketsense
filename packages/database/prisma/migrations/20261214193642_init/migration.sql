@@ -1,3 +1,9 @@
+-- Extensions used by the schema (@db.Citext, trigram indexes). They live here,
+-- not only in the container init script, so a fresh database and Prisma's
+-- shadow database can apply the migrations on their own.
+CREATE EXTENSION IF NOT EXISTS "citext";
+CREATE EXTENSION IF NOT EXISTS "pg_trgm";
+
 -- CreateEnum
 CREATE TYPE "MatchMethod" AS ENUM ('gtin', 'brand_model', 'manual');
 

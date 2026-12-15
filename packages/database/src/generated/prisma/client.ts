@@ -62,6 +62,11 @@ export type Role = Prisma.RoleModel
  */
 export type Membership = Prisma.MembershipModel
 /**
+ * Model Session
+ * 
+ */
+export type Session = Prisma.SessionModel
+/**
  * Model Brand
  * 
  */

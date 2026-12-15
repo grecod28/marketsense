@@ -661,10 +661,6 @@ export type EnumMatchStatusFieldUpdateOperationsInput = {
   set?: $Enums.MatchStatus
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
 export type ProductMatchCreateWithoutOrganizationInput = {
   id?: string
   matchMethod: $Enums.MatchMethod
