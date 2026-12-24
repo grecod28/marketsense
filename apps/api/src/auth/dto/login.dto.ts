@@ -3,5 +3,5 @@ import { RegisterDto } from './register.dto.js';
 
 export class LoginDto extends PickType(RegisterDto, [
   'email',
-  'password'
+  'password',
 ] as const) {}
