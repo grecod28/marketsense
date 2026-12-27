@@ -1,0 +1,9 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "~/Documents/Obsidian Vault/01-Projects/MarketSense/01-Guia-general-de-desarrollo.md",
+    "~/Documents/Obsidian Vault/01-Projects/MarketSense/02-Errores-comunes-a-evitar.md",
+    "~/Documents/Obsidian Vault/01-Projects/MarketSense/03-Requisitos-para-la-IA.md",
+    "~/Documents/Obsidian Vault/01-Projects/MarketSense/04-Idea-general-del-proyecto.md"
+  ]
+}
