@@ -78,7 +78,7 @@ export class AuthService {
     } catch (error) {
       if (isUniqueConstraintError(error)) {
         throw new ConflictException(
-          'An account with this email already exists',
+          'Credentials already in use',
         );
       }
       throw error;

@@ -38,7 +38,7 @@ export function authErrorMessage(error: unknown): string {
     case 404:
       return "No encontramos ese recurso.";
     case 409:
-      return "Ya existe una cuenta con ese correo.";
+      return "Las credenciales de sesión ya se encuentran en uso.";
     case 429:
       return "Demasiados intentos. Esperá un minuto y volvé a intentar.";
     default:
