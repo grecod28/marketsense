@@ -35,14 +35,19 @@ RUN pnpm install --frozen-lockfile --prod
 # --- Runner: compiled API + production node_modules --------------------------
 FROM node:24-slim AS runner
 ENV NODE_ENV=production
-ENV PORT=3001
+ENV PORT=3003
 WORKDIR /app
 RUN chown node:node /app
 COPY --from=prod-deps --chown=node:node /app/node_modules ./node_modules
 COPY --from=prod-deps --chown=node:node /app/apps/api/node_modules ./apps/api/node_modules
+COPY --from=prod-deps --chown=node:node /app/packages/database/node_modules ./packages/database/node_modules
 COPY --from=builder --chown=node:node /app/apps/api/package.json ./apps/api/package.json
 COPY --from=builder --chown=node:node /app/apps/api/dist ./apps/api/dist
+# apps/api/node_modules/@repo/database is a workspace symlink, so the database
+# package has to keep the same relative path: manifest + compiled output.
+COPY --from=builder --chown=node:node /app/packages/database/package.json ./packages/database/package.json
+COPY --from=builder --chown=node:node /app/packages/database/dist ./packages/database/dist
 WORKDIR /app/apps/api
 USER node
-EXPOSE 3001
+EXPOSE 3003
 CMD ["node", "dist/main.js"]

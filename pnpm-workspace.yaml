@@ -2,8 +2,16 @@ packages:
   - "apps/*"
   - "packages/*"
 
+allowBuilds:
+  "@prisma/engines": true
+  "@scarf/scarf": false
+  argon2: true
+  esbuild: true
+  prisma: true
+
 overrides:
   cross-spawn: ^7.1.2
+  effect: ^3.22.1
   minimatch: ^11.0.13
   "micromatch>picomatch": ^2.3.2
   tmp: ^0.2.7

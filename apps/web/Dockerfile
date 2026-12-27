@@ -31,7 +31,7 @@ RUN TURBO_TEAM="$TURBO_TEAM" TURBO_TOKEN="$TURBO_TOKEN" \
 FROM node:24-slim AS runner
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
-ENV PORT=3000
+ENV PORT=3002
 ENV HOSTNAME=0.0.0.0
 WORKDIR /app
 RUN chown node:node /app
@@ -39,5 +39,5 @@ COPY --from=builder --chown=node:node /app/apps/web/.next/standalone ./
 COPY --from=builder --chown=node:node /app/apps/web/.next/static ./apps/web/.next/static
 COPY --from=builder --chown=node:node /app/apps/web/public ./apps/web/public
 USER node
-EXPOSE 3000
+EXPOSE 3002
 CMD ["node", "apps/web/server.js"]

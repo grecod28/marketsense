@@ -1,14 +1,6 @@
-import { ArrowUpIcon } from "lucide-react";
+import { redirect } from "next/navigation";
 
-import { Button } from "@/components/ui/button";
-
-export default function ButtonDemo() {
-  return (
-    <div className="flex flex-wrap items-center gap-2 md:flex-row">
-      <Button variant="outline">Button</Button>
-      <Button variant="outline" size="icon" aria-label="Submit">
-        <ArrowUpIcon />
-      </Button>
-    </div>
-  );
+/** The Proxy sends `/` to `/login` or `/dashboard`; this is a static fallback. */
+export default function HomePage() {
+  redirect("/dashboard");
 }
