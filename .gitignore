@@ -6,8 +6,11 @@ node_modules
 .pnp.js
 
 # Local env files
+# Environment variables
 .env
 .env.*
+**/.env
+**/.env.*
 
 # Testing
 coverage
@@ -23,6 +26,7 @@ coverage
 out/
 build
 dist
+next-env.d.ts
 
 
 # Debug
