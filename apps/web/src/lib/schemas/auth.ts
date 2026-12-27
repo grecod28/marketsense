@@ -19,10 +19,7 @@ const password = z
 // strength requirements belong to registration; login failures should stay
 // generic and must not reveal those rules.
 export const loginSchema = z.object({
-  email: z
-    .string()
-    .trim()
-    .min(1, "Ingresá tu correo electrónico."),
+  email: z.string().trim().min(1, "Ingresá tu correo electrónico."),
   password: z.string().min(1, "Ingresá tu contraseña."),
 });
 

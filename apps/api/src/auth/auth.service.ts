@@ -77,9 +77,7 @@ export class AuthService {
       });
     } catch (error) {
       if (isUniqueConstraintError(error)) {
-        throw new ConflictException(
-          'Credentials already in use',
-        );
+        throw new ConflictException('Credentials already in use');
       }
       throw error;
     }
