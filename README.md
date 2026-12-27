@@ -313,6 +313,67 @@ rejected on refresh. Unit tests live beside the code
 (`src/auth/auth.service.spec.ts`, `session-token.spec.ts`,
 `strategies/jwt.strategy.spec.ts`).
 
+### Web authentication (BFF + HttpOnly cookies)
+
+`apps/web` never exposes tokens to client JavaScript. The browser talks to
+Route Handlers under `/api/auth/*` and `/api/backend/*`; each handler reads the
+`HttpOnly` cookies and attaches the bearer token on the server:
+
+- `ms_access_token`: the JWT, with a cookie `Max-Age` equal to `expiresIn`.
+- `ms_refresh_token`: the opaque refresh token, kept for the session lifetime.
+
+`apps/web/proxy.ts` (Next 16's renamed middleware) runs before pages render. It
+rotates the refresh token when the access token is missing or expired, forwards
+the fresh cookie to the Server Component rendering that request, mirrors the
+rotated pair on the response, and guards `/dashboard`. Refreshes are
+single-flight per process (the in-flight entry lives on `globalThis`) because
+the API revokes a session when it sees a refresh token reused.
+
+BFF endpoints:
+
+| Method   | Path                     | Description                                                       |
+| -------- | ------------------------ | ----------------------------------------------------------------- |
+| `POST`   | `/api/auth/register`     | validates, calls `/auth/register`, stores tokens in cookies       |
+| `POST`   | `/api/auth/login`        | validates, calls `/auth/login`, stores tokens in cookies          |
+| `POST`   | `/api/auth/refresh`      | rotates the refresh cookie and returns the new `expiresIn`        |
+| `POST`   | `/api/auth/logout`       | revokes the session, then always clears the cookies → `204`       |
+| `GET`    | `/api/auth/session`      | `{ user }` or `{ user: null }`; refreshes first when needed       |
+| `GET`    | `/api/auth/sessions`     | proxies `/auth/sessions`                                          |
+| `DELETE` | `/api/auth/sessions`     | revokes every session and clears the cookies                      |
+| `DELETE` | `/api/auth/sessions/:id` | revokes one session, clearing cookies when it is the current one  |
+| `ANY`    | `/api/backend/[...path]` | authenticated proxy for non-auth API paths, adds the bearer token |
+
+Authentication state is read from TanStack Query. The root layout fetches the
+session on the server (`src/lib/auth/session.ts`) and seeds the query cache in
+`app/providers.tsx`, so there is no anonymous flash on first paint. Components
+use the hooks in `src/hooks/use-auth.ts` (`useSession`, `useLogin`,
+`useRegister`, `useLogout`, `useSessions`, `useRevokeSession`,
+`useRevokeAllSessions`); the reusable query definitions live in
+`src/lib/api/query-options.ts`. For arbitrary authenticated requests, call
+`/api/backend/<path>` with `apiFetch` from `src/lib/api/client.ts` and the BFF
+attaches the token.
+
+Pages:
+
+| Path         | Description                                                    |
+| ------------ | -------------------------------------------------------------- |
+| `/login`     | email/password form; honours a same-origin `?redirectTo=`      |
+| `/register`  | name/email/password form; strong-password rules mirror the API |
+| `/logout`    | ends the session on mount and redirects to `/login`            |
+| `/dashboard` | protected page showing the user and revocable active sessions  |
+
+Configuration (`apps/web/.env.example`, also set on the `web` service in
+`docker-compose.yml`):
+
+```sh
+API_URL=http://localhost:3003   # http://api:3003 inside Docker
+AUTH_COOKIE_SECURE=false       # true only behind HTTPS
+AUTH_REFRESH_TTL_DAYS=30       # keep in sync with the API
+```
+
+`API_URL` is server-only: it is read by Route Handlers, Server Components and
+the Proxy, never exposed as a `NEXT_PUBLIC_` variable.
+
 ### Develop
 
 To develop all apps and packages, run the following command:
