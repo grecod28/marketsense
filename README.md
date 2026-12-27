@@ -17,7 +17,7 @@ This Turborepo includes the following packages/apps:
 ### Apps and Packages
 
 - `web`: a [Next.js](https://nextjs.org/) app
-- `api`: a [NestJS](https://nestjs.com/) app (listens on port 3001 by default)
+- `api`: a [NestJS](https://nestjs.com/) app (listens on port 3003 by default)
 - `@repo/ui`: a stub React component library shared by the `web` application
 - `@repo/database`: Prisma client, schema and migrations (`prisma`, `@prisma/client` and `@prisma/adapter-pg` are kept on the same 7.x line)
 - `@repo/eslint-config`: `eslint` configurations (includes `@next/eslint-plugin-next` and `eslint-config-prettier`)
@@ -99,8 +99,8 @@ Each app ships a self-contained Dockerfile that uses `turbo prune` and the
 Turborepo task graph, so only that workspace and its dependencies are installed
 and built:
 
-- `apps/web/Dockerfile` — Next.js standalone server on port `3000`
-- `apps/api/Dockerfile` — NestJS server on port `3001`
+- `apps/web/Dockerfile` — Next.js standalone server on port `3002`
+- `apps/api/Dockerfile` — NestJS server on port `3003`
 - `infrastructure/postgres/Dockerfile` — PostgreSQL 18 for `packages/database`
 
 Run the whole platform from the repository root:
@@ -135,8 +135,8 @@ and takes its credentials from the root `.env`:
 POSTGRES_USER=marketsense
 POSTGRES_DB=marketsense
 POSTGRES_PASSWORD=<openssl rand -hex 24>
-POSTGRES_PORT=5433
-DATABASE_URL="postgresql://marketsense:<password>@localhost:5433/marketsense?schema=public"
+POSTGRES_PORT=5434
+DATABASE_URL="postgresql://marketsense:<password>@localhost:5434/marketsense?schema=public"
 ```
 
 `.env` is gitignored; `.env.example` is the committed template. `docker compose`
@@ -146,7 +146,7 @@ service (`db:5432`) instead of `localhost`.
 
 Details that matter for Prisma:
 
-- The container publishes `${POSTGRES_PORT}` (`5433` by default, since `5432` is
+- The container publishes `${POSTGRES_PORT}` (`5434` by default, since `5432` is
   often taken by a local cluster) on `127.0.0.1` only, so `prisma` commands run
   from the host against `DATABASE_URL` and the cluster is not reachable from the
   network. Both URLs use `?schema=public`, the schema Prisma writes to.
@@ -184,7 +184,7 @@ pnpm db:studio
 `db:studio` brings the `db` container up first (`docker compose up -d db`, a
 no-op if it is already running), then runs `prisma studio` inside
 `packages/database`, which loads the root `.env` through `prisma.config.ts`, so
-it points at the same cluster the API uses (`localhost:5433`). Studio binds to
+it points at the same cluster the API uses (`localhost:5434`). Studio binds to
 `127.0.0.1` only and does not try to open a browser (`--browser none`): in WSL
 the URL is opened from Windows.
 
@@ -222,7 +222,7 @@ lifecycle: `apps/api/src/database/prisma.service.ts` calls `$connect()` in
 `@nestjs/terminus`:
 
 ```sh
-curl -i localhost:3001/health
+curl -i localhost:3003/health
 # 200 {"status":"ok","info":{"database":{"status":"up",...}}}
 # 503 {"status":"error","error":{"database":{"status":"down","message":"..."}}}
 ```
@@ -296,13 +296,13 @@ Registration and login responses:
 Typical flow:
 
 ```sh
-curl -s -X POST localhost:3001/auth/register \
+curl -s -X POST localhost:3003/auth/register \
   -H 'content-type: application/json' \
   -d '{"email":"ana@example.com","password":"supersecret123","name":"Ana"}'
 
-curl -s localhost:3001/auth/me -H "authorization: Bearer $ACCESS_TOKEN"
+curl -s localhost:3003/auth/me -H "authorization: Bearer $ACCESS_TOKEN"
 
-curl -s -X POST localhost:3001/auth/refresh \
+curl -s -X POST localhost:3003/auth/refresh \
   -H 'content-type: application/json' \
   -d "{\"refreshToken\":\"$REFRESH_TOKEN\"}"
 ```

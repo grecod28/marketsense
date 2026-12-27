@@ -15,7 +15,7 @@ services:
     ports:
       # Bound to localhost only: run `prisma migrate` from the host, do not
       # expose the cluster to the network.
-      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+      - "127.0.0.1:${POSTGRES_PORT:-5434}:5432"
     volumes:
       - pgdata:/var/lib/postgresql
     shm_size: 256mb
@@ -34,14 +34,14 @@ services:
     image: marketsense/api:latest
     environment:
       NODE_ENV: production
-      PORT: "3001"
+      PORT: "3003"
       # Same credentials as the db service, addressed by service name.
       DATABASE_URL: "postgresql://${POSTGRES_USER:?}:${POSTGRES_PASSWORD:?}@db:5432/${POSTGRES_DB:?}?schema=public"
       JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?set JWT_ACCESS_SECRET in .env}
       JWT_ACCESS_TTL: ${JWT_ACCESS_TTL:-900}
       AUTH_REFRESH_TTL_DAYS: ${AUTH_REFRESH_TTL_DAYS:-30}
     ports:
-      - "3001:3001"
+      - "${API_PORT:-3003}:3003"
     depends_on:
       db:
         condition: service_healthy
@@ -52,7 +52,7 @@ services:
           "CMD",
           "node",
           "-e",
-          "fetch('http://127.0.0.1:3001/health').then((r) => { if (!r.ok) process.exit(1); }).catch(() => process.exit(1))",
+          "fetch('http://127.0.0.1:3003/health').then((r) => { if (!r.ok) process.exit(1); }).catch(() => process.exit(1))",
         ]
       interval: 30s
       timeout: 5s
@@ -69,10 +69,14 @@ services:
     image: marketsense/web:latest
     environment:
       NODE_ENV: production
-      PORT: "3000"
+      PORT: "3002"
       HOSTNAME: 0.0.0.0
+      # The Next.js server talks to the API over the compose network.
+      API_URL: http://api:3003
+      AUTH_REFRESH_TTL_DAYS: ${AUTH_REFRESH_TTL_DAYS:-30}
+      AUTH_COOKIE_SECURE: ${AUTH_COOKIE_SECURE:-false}
     ports:
-      - "3000:3000"
+      - "${WEB_PORT:-3002}:3002"
     depends_on:
       api:
         condition: service_healthy
