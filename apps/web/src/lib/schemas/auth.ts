@@ -1,6 +1,8 @@
 import { z } from "zod";
 
 const email = z
+  .string()
+  .trim()
   .email("Ingresá un correo válido.")
   .max(320, "El correo no puede superar los 320 caracteres.");
 
@@ -13,8 +15,14 @@ const password = z
   .regex(/[0-9]/, "La contraseña debe incluir al menos un número.")
   .regex(/[^A-Za-z0-9]/, "La contraseña debe incluir al menos un símbolo.");
 
+// Login only checks that both fields are present. Email format and password
+// strength requirements belong to registration; login failures should stay
+// generic and must not reveal those rules.
 export const loginSchema = z.object({
-  email,
+  email: z
+    .string()
+    .trim()
+    .min(1, "Ingresá tu correo electrónico."),
   password: z.string().min(1, "Ingresá tu contraseña."),
 });
 

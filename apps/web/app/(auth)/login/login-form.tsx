@@ -37,6 +37,7 @@ export function LoginForm({ redirectTo }: LoginFormProps) {
     formState: { errors },
   } = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
+    mode: "onTouched",
     defaultValues: { email: "", password: "" },
   });
 

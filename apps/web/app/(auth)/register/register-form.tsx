@@ -33,6 +33,7 @@ export function RegisterForm() {
     formState: { errors },
   } = useForm<RegisterValues>({
     resolver: zodResolver(registerSchema),
+    mode: "onTouched",
     defaultValues: { name: "", email: "", password: "" },
   });
 

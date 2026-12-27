@@ -32,7 +32,7 @@ export function authErrorMessage(error: unknown): string {
     case 400:
       return typeof message === "string"
         ? message
-        : "Revisá los datos ingresados.";
+        : "Revisa los datos ingresados.";
     case 401:
       return "Tu sesión expiró. Volvé a iniciar sesión.";
     case 404:
@@ -49,7 +49,7 @@ export function authErrorMessage(error: unknown): string {
 /** Message for a failed login, where 401 means wrong credentials. */
 export function loginErrorMessage(error: unknown): string {
   if (error instanceof ApiError && error.status === 401) {
-    return "Correo o contraseña incorrectos.";
+    return "Credenciales de sesión inválidas.";
   }
   return authErrorMessage(error);
 }
